@@ -105,6 +105,7 @@
       authOtpBtn: 'Email Login Link',
       authSetupBtn: 'Edit Cloud Keys',
       authSignOutBtn: 'Sign Out',
+      authCloudLoginSwitchBtn: '🔑 Cloud Login',
       authErrMissing: 'Please enter both Admin Email and Password.',
       authErrPassLen: 'Password must be at least 6 characters for first-time setup.',
       authErrEmail: 'Please enter your Admin Email first.',
@@ -180,6 +181,7 @@
       authOtpBtn: 'ईमेल पर लॉगिन लिंक भेजें',
       authSetupBtn: 'क्लाउड सेटअप / कुंजी बदलें',
       authSignOutBtn: 'लॉगआउट',
+      authCloudLoginSwitchBtn: '🔑 क्लाउड लॉगिन',
       authErrMissing: 'कृपया एडमिन ईमेल और पासवर्ड दोनों भरें।',
       authErrPassLen: 'पहली बार अकाउंट बनाने के लिए कम से कम 6 अक्षरों का पासवर्ड डालें।',
       authErrEmail: 'कृपया पहले अपना एडमिन ईमेल भरें।',
@@ -305,7 +307,9 @@
     document.getElementById('auth-signup-btn').textContent = tr('authSignUpBtn');
     document.getElementById('auth-otp-btn').textContent = tr('authOtpBtn');
     document.getElementById('auth-open-setup-btn').textContent = tr('authSetupBtn');
-    document.getElementById('admin-signout-btn').textContent = tr('authSignOutBtn');
+    document.getElementById('admin-signout-btn').textContent = CLOUD.getSupabaseClient()
+      ? tr('authSignOutBtn')
+      : tr('authCloudLoginSwitchBtn');
     const cloudRestoreBtn = document.getElementById('cloud-restore-btn');
     if (cloudRestoreBtn) cloudRestoreBtn.textContent = tr('cloudRestoreBtn');
 
@@ -348,7 +352,8 @@
     if (!client) {
       authEl.style.display = 'none';
       workspaceEl.style.display = 'block';
-      signOutBtn.style.display = 'none';
+      signOutBtn.textContent = tr('authCloudLoginSwitchBtn');
+      signOutBtn.style.display = 'inline-flex';
       return true;
     }
 
@@ -357,6 +362,7 @@
       const loggedIn = Boolean(data && data.session);
       authEl.style.display = loggedIn ? 'none' : 'block';
       workspaceEl.style.display = loggedIn ? 'block' : 'none';
+      signOutBtn.textContent = tr('authSignOutBtn');
       signOutBtn.style.display = loggedIn ? 'inline-flex' : 'none';
       return loggedIn;
     } catch (e) {
@@ -513,8 +519,19 @@
     if (signOutBtn) {
       signOutBtn.addEventListener('click', async () => {
         const client = CLOUD.getSupabaseClient();
-        if (client) await client.auth.signOut();
+        if (client) {
+          try {
+            await client.auth.signOut();
+          } catch (e) {}
+        } else {
+          const restored = CLOUD.restoreDefaultCloudConfig();
+          document.getElementById('cloud-url').value = restored.url;
+          document.getElementById('cloud-anon').value = restored.anonKey;
+          syncModeBanner();
+        }
+        setAuthMessage('', '');
         await checkAuthState();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
 
@@ -1135,6 +1152,7 @@
         msgBox.classList.add('is-visible');
         syncModeBanner();
         const ok = await checkAuthState();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         if (ok) await refreshAllData();
       });
     }
@@ -1162,6 +1180,7 @@
         msgBox.classList.add('is-visible');
         syncModeBanner();
         const ok = await checkAuthState();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         if (ok) await refreshAllData();
       });
     }
