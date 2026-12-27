@@ -17,7 +17,7 @@ window.CHIRAYU_DATA = {
   },
   translations: {
     en: {
-      pageTitle: 'Chirayu Builders & Developers | Timeless Residential Spaces',
+      pageTitle: 'Chirayu Builders & Developers | 2 & 3 BHK Flats & Villas in Jhotwara, Jaipur',
       brandName: 'CHIRAYU BUILDERS',
       brandSub: '& Developers',
       nav: {
@@ -30,7 +30,7 @@ window.CHIRAYU_DATA = {
         adminApp: 'Admin App'
       },
       hero: {
-        badge: 'Residential Apartments & Bespoke Villas • Est. 2012',
+        badge: 'Jhotwara, Jaipur • Residential Apartments & Villas • Est. 2012',
         titleStart: 'Spaces Crafted for',
         titleAccent: 'Generations',
         subtitle:
@@ -223,8 +223,8 @@ window.CHIRAYU_DATA = {
         officeHeading: 'Corporate Experience Centre',
         details: [
           {
-            label: 'Head Office Address (Editable Sample)',
-            value: 'Chirayu House, Level 4, Landmark Business Square, Main Boulevard Road (Update with Your City & PIN)'
+            label: 'Head Office Address',
+            value: 'Jhotwara, Jaipur, Rajasthan'
           },
           {
             label: 'Sales & Advisory Desk',
@@ -237,7 +237,7 @@ window.CHIRAYU_DATA = {
           }
         ],
         sampleNote:
-          'Note: Your direct call helpline (+91 63777 64829) is active. Office address, RERA IDs, and project pricing shown are customizable sample data you can update anytime.',
+          'Note: Your direct call helpline (+91 63777 64829) and Jhotwara, Jaipur office location are active. You can update address, RERA IDs, and project pricing anytime via the Admin App.',
         formTitle: 'Book Your Private Visit',
         formSubtitle: 'Receive an instant visit reference ID along with brochure & floor plan access.',
         fields: {
@@ -284,7 +284,7 @@ window.CHIRAYU_DATA = {
     },
 
     hi: {
-      pageTitle: 'चिरायु बिल्डर्स एंड डेवलपर्स | पीढ़ियों के लिए रचे गए आलीशान घर',
+      pageTitle: 'चिरायु बिल्डर्स एंड डेवलपर्स | झोटवाड़ा, जयपुर में लग्ज़री फ्लैट्स व विला',
       brandName: 'चिरायु बिल्डर्स',
       brandSub: 'एंड डेवलपर्स',
       nav: {
@@ -297,7 +297,7 @@ window.CHIRAYU_DATA = {
         adminApp: 'एडमिन ऐप'
       },
       hero: {
-        badge: 'आवासीय अपार्टमेंट्स एवं लग्ज़री विला • 2012 से विश्वसनीय',
+        badge: 'झोटवाड़ा, जयपुर • आवासीय फ्लैट्स व लग्ज़री विला • 2012 से विश्वसनीय',
         titleStart: 'पीढ़ियों के लिए रचे गए',
         titleAccent: 'आलीशान घर',
         subtitle:
@@ -490,8 +490,8 @@ window.CHIRAYU_DATA = {
         officeHeading: 'कॉर्पोरेट एक्सपीरियंस सेंटर',
         details: [
           {
-            label: 'मुख्य कार्यालय पता (संपादन योग्य सैंपल)',
-            value: 'चिरायु हाउस, लेवल 4, लैंडमार्क बिज़नेस स्क्वायर, मेन बुलेवार्ड रोड (अपना शहर व पिन कोड जोड़ें)'
+            label: 'मुख्य कार्यालय पता',
+            value: 'झोटवाड़ा, जयपुर, राजस्थान'
           },
           {
             label: 'सेल्स एवं एडवाइजरी हेल्पलाइन',
@@ -504,7 +504,7 @@ window.CHIRAYU_DATA = {
           }
         ],
         sampleNote:
-          'नोट: आपका डायरेक्ट कॉल नंबर (+91 63777 64829) सक्रिय है। यहाँ दिया गया पता, RERA ID और प्रोजेक्ट कीमतें सैंपल डेटा हैं, जिन्हें आप जब चाहें अपडेट कर सकते हैं।',
+          'नोट: आपका डायरेक्ट कॉल नंबर (+91 63777 64829) और झोटवाड़ा, जयपुर का पता सक्रिय है। आप जब चाहें एडमिन ऐप से पता, RERA ID और प्रोजेक्ट कीमतें बदल सकते हैं।',
         formTitle: 'अपनी प्राइवेट साइट विज़िट बुक करें',
         formSubtitle: 'फ़ॉर्म भरने पर आपको तुरंत विज़िट रेफरेंस नंबर प्राप्त होगा।',
         fields: {

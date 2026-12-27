@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://officialsk8955-boop.github.io/chirayu-builders/sitemap.xml
