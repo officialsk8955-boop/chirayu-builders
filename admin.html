@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111214" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CBD Admin" />
+  <title>Chirayu Admin App | CBD Property &amp; Bookings Manager</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/cbd-logo.svg" />
+  <link rel="apple-touch-icon" href="assets/images/cbd-logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="container admin-header-inner">
+      <a href="index.html" class="brand-lockup">
+        <img src="assets/images/cbd-logo.svg" class="brand-svg" alt="CBD Logo" width="42" height="42" />
+        <div class="brand-text">
+          <span class="brand-name" id="admin-brand-title">CBD ADMIN</span>
+          <span class="brand-sub" id="admin-brand-sub">Chirayu Builders &amp; Developers</span>
+        </div>
+      </a>
+
+      <div class="header-actions" style="flex-wrap:wrap;">
+        <button type="button" class="sync-badge" id="sync-status-btn" title="Open Cloud Sync Setup">
+          <span class="sync-dot"></span>
+          <span id="sync-status-text">Local Sync Mode</span>
+        </button>
+
+        <div class="lang-toggle" role="group" aria-label="Admin Language Switcher">
+          <button type="button" class="lang-btn is-active" data-admin-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-admin-lang="hi">हिंदी</button>
+        </div>
+
+        <button type="button" class="btn btn--outline-light btn--sm" id="admin-signout-btn" style="display:none;">
+          Sign Out
+        </button>
+
+        <a href="index.html#projects" class="btn btn--primary btn--sm" id="view-site-link">
+          View Website →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- Auth Gate (Active only when Supabase Cloud Mode is enabled & signed out) -->
+    <section class="admin-card auth-overlay" id="auth-section" style="display:none;">
+      <h1 style="font-family:var(--font-display);font-size:2rem;margin-bottom:6px;" id="auth-title">Admin Sign In</h1>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:18px;" id="auth-sub">
+        Sign in with your Supabase Admin email &amp; password to publish flats globally.
+      </p>
+      <form id="admin-login-form" novalidate>
+        <div class="form-grid" style="grid-template-columns:minmax(0, 1fr);">
+          <div class="form-field">
+            <label for="login-email" id="login-email-lbl">Admin Email</label>
+            <input type="email" id="login-email" required value="officialsk8955@gmail.com" placeholder="officialsk8955@gmail.com" />
+          </div>
+          <div class="form-field">
+            <label for="login-password" id="login-pass-lbl">Password</label>
+            <input type="password" id="login-password" required placeholder="••••••••" />
+          </div>
+          <span class="form-error" id="auth-error"></span>
+          <div class="booking-success" id="auth-info" role="status" aria-live="polite" style="margin:0;"></div>
+          <button type="submit" class="btn btn--primary" style="width:100%;" id="login-submit-btn">Sign In</button>
+          <button type="button" class="btn btn--primary" id="auth-local-btn" style="width:100%;background:#1e7e4f;border-color:#1e7e4f;color:#fff;">
+            ⚡ Open Instantly in Local Mode (No Password)
+          </button>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;">
+            <button type="button" class="btn btn--dark" id="auth-signup-btn">First-Time Set Password</button>
+            <button type="button" class="btn btn--outline-dark" id="auth-otp-btn">Email Login Link</button>
+          </div>
+          <button type="button" class="btn btn--outline-dark" id="auth-open-setup-btn" style="width:100%;">
+            Edit Cloud Keys
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Main Admin Workspace -->
+    <div id="admin-workspace">
+      <div class="mode-banner" id="mode-banner">
+        <div>
+          <strong style="color:var(--gold-300);" id="mode-banner-title">Instant Upload Ready</strong>
+          <p id="mode-banner-desc">
+            Currently saving in local browser sync mode. Add your Supabase keys in Cloud Setup to push uploads from your phone to every customer worldwide.
+          </p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn--outline-light btn--sm" id="install-pwa-btn" style="display:none;">
+            📲 Install App
+          </button>
+          <button type="button" class="btn btn--primary btn--sm" id="banner-cloud-btn">Cloud Setup</button>
+        </div>
+      </div>
+
+      <nav class="admin-tabs" aria-label="Admin Sections">
+        <button type="button" class="admin-tab-btn is-active" data-tab="upload" id="tab-btn-upload">
+          + Add / Edit Flat
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="manage" id="tab-btn-manage">
+          Manage Properties <span class="tab-count" id="count-manage">0</span>
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="site" id="tab-btn-site">
+          Edit Full Website
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="crm" id="tab-btn-crm">
+          Bookings &amp; Ratings <span class="tab-count" id="count-crm">0</span>
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="cloud" id="tab-btn-cloud">
+          Cloud Setup (Supabase)
+        </button>
+      </nav>
+
+      <!-- ===================================================================
+           TAB 1: Add / Edit Flat Form
+           =================================================================== -->
+      <section class="admin-panel is-active" id="panel-upload">
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h1 style="font-family:var(--font-display);font-size:2rem;line-height:1.15;" id="upload-form-title">
+                Upload New Flat or Villa
+              </h1>
+              <p style="font-size:0.9rem;color:var(--text-muted);" id="upload-form-sub">
+                Fill in your 2 BHK, 3 BHK, or Villa details and tap Publish — it appears immediately on your website.
+              </p>
+            </div>
+            <button type="button" class="btn btn--outline-dark btn--sm" id="cancel-edit-btn" style="display:none;">
+              Cancel Edit
+            </button>
+          </div>
+
+          <div class="preset-row">
+            <span style="font-size:0.8rem;font-weight:600;color:var(--text-subtle);" id="preset-label">Quick Fill:</span>
+            <button type="button" class="filter-pill filter-pill--subtle" data-preset="2bhk">2 BHK Flat</button>
+            <button type="button" class="filter-pill filter-pill--subtle" data-preset="3bhk">3 BHK Flat</button>
+            <button type="button" class="filter-pill filter-pill--subtle" data-preset="villa">Luxury Villa</button>
+          </div>
+
+          <form id="property-upload-form" novalidate>
+            <input type="hidden" id="prop-edit-id" value="" />
+
+            <!-- Photo Dropzone -->
+            <div class="photo-dropzone">
+              <div class="photo-preview-box" id="photo-preview-box">
+                <span id="photo-preview-empty">No photo selected yet</span>
+              </div>
+              <div class="photo-upload-controls">
+                <strong id="photo-heading">Property Photo *</strong>
+                <p style="font-size:0.84rem;color:var(--text-muted);" id="photo-hint">
+                  Choose a photo from your phone camera/gallery (auto-optimized for fast loading).
+                </p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <label for="prop-photo-camera" class="btn btn--primary btn--sm" id="photo-camera-btn">
+                    📸 Camera Photo
+                  </label>
+                  <input type="file" id="prop-photo-camera" class="file-input-hidden" accept="image/*" capture="environment" />
+                  <label for="prop-photo-file" class="btn btn--dark btn--sm" id="photo-pick-btn">
+                    🖼️ Gallery / Files
+                  </label>
+                  <input type="file" id="prop-photo-file" class="file-input-hidden" accept="image/*" />
+                </div>
+                <div class="form-field" style="margin-top:4px;">
+                  <label for="prop-image-url" id="photo-url-lbl" style="font-size:0.78rem;">Or paste image path / URL</label>
+                  <input type="text" id="prop-image-url" placeholder="assets/images/project-heights.jpg or https://..." />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="prop-name-en" id="lbl-name-en">Project / Flat Title (English) *</label>
+                <input type="text" id="prop-name-en" required placeholder="e.g. Chirayu Residency — 2 BHK" />
+              </div>
+
+              <div class="form-field">
+                <label for="prop-name-hi" id="lbl-name-hi">Title in Hindi (Optional)</label>
+                <input type="text" id="prop-name-hi" placeholder="उदा. चिरायु रेजीडेंसी — 2 BHK" />
+              </div>
+
+              <div class="form-field">
+                <label for="prop-type" id="lbl-type">Flat Category *</label>
+                <select id="prop-type">
+                  <option value="2-3bhk">2 &amp; 3 BHK</option>
+                  <option value="3-4bhk">3 &amp; 4 BHK</option>
+                  <option value="villa">Luxury Villas</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="prop-status" id="lbl-status">Possession Status *</label>
+                <select id="prop-status">
+                  <option value="ready">Ready to Move</option>
+                  <option value="progress">Under Construction</option>
+                  <option value="launch">New Launch</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="prop-config" id="lbl-config">Configuration *</label>
+                <input type="text" id="prop-config" required placeholder="e.g. 2 BHK Smart Home" />
+              </div>
+
+              <div class="form-field">
+                <label for="prop-area" id="lbl-area">Carpet / Super Area *</label>
+                <input type="text" id="prop-area" required placeholder="e.g. 1,180 Sq. Ft." />
+              </div>
+
+              <div class="form-field">
+                <label for="prop-price" id="lbl-price">Price *</label>
+                <input type="text" id="prop-price" required placeholder="e.g. ₹68 Lakhs* Onwards" />
+              </div>
+
+              <div class="form-field">
+                <label for="prop-location" id="lbl-location">Location / Area *</label>
+                <input type="text" id="prop-location" required placeholder="e.g. Main Road, Sector 14" />
+              </div>
+
+              <div class="form-field">
+                <label for="prop-possession" id="lbl-possession">Possession Timeline</label>
+                <input type="text" id="prop-possession" placeholder="e.g. Ready to Move" />
+              </div>
+
+              <div class="form-field">
+                <label for="prop-rera" id="lbl-rera">RERA Reference (Optional)</label>
+                <input type="text" id="prop-rera" placeholder="e.g. RERA: RAJ/P/2026/..." />
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="prop-highlights" id="lbl-highlights">Key Highlights (comma-separated)</label>
+                <input type="text" id="prop-highlights" placeholder="East Facing Vaastu, Covered Car Parking, Modular Kitchen" />
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="prop-desc" id="lbl-desc">Description</label>
+                <textarea id="prop-desc" rows="3" placeholder="Spacious sunlit 2 BHK apartment with wide balcony and lift access..."></textarea>
+              </div>
+
+              <div class="form-field form-field--full">
+                <span class="form-error" id="err-prop-form"></span>
+                <button type="submit" class="btn btn--primary" style="width:100%;" id="prop-submit-btn">
+                  Publish Directly to Website
+                </button>
+              </div>
+            </div>
+
+            <div class="booking-success" id="prop-success-box" role="status" aria-live="polite">
+              <strong id="prop-success-title"></strong>
+              <p id="prop-success-desc" style="margin:4px 0 12px;font-size:0.9rem;"></p>
+              <a href="index.html#projects" class="btn btn--dark btn--sm" id="prop-success-link">
+                Open Website &amp; Verify →
+              </a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 2: Manage Listings
+           =================================================================== -->
+      <section class="admin-panel" id="panel-manage">
+        <div class="admin-card">
+          <h2 style="font-family:var(--font-display);font-size:1.85rem;" id="manage-title">
+            Published Flats &amp; Sample Projects
+          </h2>
+          <p style="font-size:0.9rem;color:var(--text-muted);" id="manage-sub">
+            Edit prices, update possession status, delete uploaded flats, or hide default sample AI projects once your real flats are uploaded.
+          </p>
+          <div class="manage-list" id="manage-list"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 3: Full Website CMS Editor
+           =================================================================== -->
+      <section class="admin-panel" id="panel-site">
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+            <div>
+              <h2 style="font-family:var(--font-display);font-size:1.95rem;line-height:1.15;" id="site-editor-title">
+                Full Website Editor (All Sections)
+              </h2>
+              <p style="font-size:0.9rem;color:var(--text-muted);" id="site-editor-sub">
+                Edit brand name, hero banner &amp; photos, 4 trust stats, office address, phone, Instagram/YouTube, About story, and footer — changes publish immediately.
+              </p>
+            </div>
+            <button type="button" class="btn btn--danger btn--sm" id="site-reset-btn">
+              Reset to Default Content
+            </button>
+          </div>
+
+          <form id="site-editor-form" novalidate>
+            <!-- Group 1: Brand & Hero -->
+            <div class="cms-group">
+              <h3 class="cms-group-title" id="cms-g1-title">1. Brand Name &amp; Hero Banner</h3>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="cms-brand-name-en">Brand Title (EN)</label>
+                  <input type="text" id="cms-brand-name-en" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-brand-name-hi">Brand Title (हिंदी)</label>
+                  <input type="text" id="cms-brand-name-hi" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-brand-sub-en">Brand Subtitle (EN)</label>
+                  <input type="text" id="cms-brand-sub-en" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-brand-sub-hi">Brand Subtitle (हिंदी)</label>
+                  <input type="text" id="cms-brand-sub-hi" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-hero-badge-en">Hero Badge (EN)</label>
+                  <input type="text" id="cms-hero-badge-en" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-hero-badge-hi">Hero Badge (हिंदी)</label>
+                  <input type="text" id="cms-hero-badge-hi" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-hero-title-en">Hero Headline (EN)</label>
+                  <input type="text" id="cms-hero-title-en" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-hero-accent-en">Hero Gold Accent Word (EN)</label>
+                  <input type="text" id="cms-hero-accent-en" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-hero-title-hi">Hero Headline (हिंदी)</label>
+                  <input type="text" id="cms-hero-title-hi" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-hero-accent-hi">Hero Gold Accent Word (हिंदी)</label>
+                  <input type="text" id="cms-hero-accent-hi" />
+                </div>
+                <div class="form-field form-field--full">
+                  <label for="cms-hero-sub-en">Hero Subtitle (EN)</label>
+                  <textarea id="cms-hero-sub-en" rows="2"></textarea>
+                </div>
+                <div class="form-field form-field--full">
+                  <label for="cms-hero-sub-hi">Hero Subtitle (हिंदी)</label>
+                  <textarea id="cms-hero-sub-hi" rows="2"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group 2: Main Website Photos -->
+            <div class="cms-group">
+              <h3 class="cms-group-title" id="cms-g2-title">2. Main Website Photos (Hero, About &amp; Clubhouse)</h3>
+              <div class="cms-media-grid">
+                <div class="cms-media-slot">
+                  <img id="preview-site-hero" src="assets/images/hero-tower.jpg" alt="Hero Background Preview" />
+                  <strong id="lbl-slot-hero">Hero Banner Photo</strong>
+                  <label for="file-site-hero" class="btn btn--dark btn--sm" style="width:100%;">Change Hero Photo</label>
+                  <input type="file" id="file-site-hero" class="file-input-hidden" accept="image/*" />
+                  <input type="text" id="url-site-hero" placeholder="assets/images/hero-tower.jpg" />
+                </div>
+                <div class="cms-media-slot">
+                  <img id="preview-site-about" src="assets/images/interior-living.jpg" alt="About Interior Preview" />
+                  <strong id="lbl-slot-about">About Interior Photo</strong>
+                  <label for="file-site-about" class="btn btn--dark btn--sm" style="width:100%;">Change About Photo</label>
+                  <input type="file" id="file-site-about" class="file-input-hidden" accept="image/*" />
+                  <input type="text" id="url-site-about" placeholder="assets/images/interior-living.jpg" />
+                </div>
+                <div class="cms-media-slot">
+                  <img id="preview-site-club" src="assets/images/amenities-club.jpg" alt="Clubhouse Preview" />
+                  <strong id="lbl-slot-club">Clubhouse Photo</strong>
+                  <label for="file-site-club" class="btn btn--dark btn--sm" style="width:100%;">Change Club Photo</label>
+                  <input type="file" id="file-site-club" class="file-input-hidden" accept="image/*" />
+                  <input type="text" id="url-site-club" placeholder="assets/images/amenities-club.jpg" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Group 3: 4 Hero Trust Metrics -->
+            <div class="cms-group">
+              <h3 class="cms-group-title" id="cms-g3-title">3. Hero Key Metrics (4 Boxes)</h3>
+              <div class="form-grid" id="cms-metrics-grid"></div>
+            </div>
+
+            <!-- Group 4: Contact, Office & Social Links -->
+            <div class="cms-group">
+              <h3 class="cms-group-title" id="cms-g4-title">4. Contact Number, Office Address &amp; Social Links</h3>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="cms-phone">Direct Call Number (10 digits)</label>
+                  <input type="tel" id="cms-phone" maxlength="14" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-email">Official Email</label>
+                  <input type="email" id="cms-email" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-insta">Instagram URL / @Handle</label>
+                  <input type="text" id="cms-insta" placeholder="https://instagram.com/... or @handle" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-yt">YouTube URL / @Channel</label>
+                  <input type="text" id="cms-yt" placeholder="https://youtube.com/@... or @channel" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-web">Official Website URL</label>
+                  <input type="text" id="cms-web" placeholder="https://chirayubuilders.in" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-hours-en">Office Hours (EN)</label>
+                  <input type="text" id="cms-hours-en" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-hours-hi">Office Hours (हिंदी)</label>
+                  <input type="text" id="cms-hours-hi" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-pos-pct">On-Time Possession Stat</label>
+                  <input type="text" id="cms-pos-pct" placeholder="98.4%" />
+                </div>
+                <div class="form-field form-field--full">
+                  <label for="cms-addr-en">Office Address (EN)</label>
+                  <input type="text" id="cms-addr-en" />
+                </div>
+                <div class="form-field form-field--full">
+                  <label for="cms-addr-hi">Office Address (हिंदी)</label>
+                  <input type="text" id="cms-addr-hi" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Group 5: About & Footer -->
+            <div class="cms-group">
+              <h3 class="cms-group-title" id="cms-g5-title">5. About Section &amp; Footer Text</h3>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="cms-about-title-en">About Heading (EN)</label>
+                  <input type="text" id="cms-about-title-en" />
+                </div>
+                <div class="form-field">
+                  <label for="cms-about-title-hi">About Heading (हिंदी)</label>
+                  <input type="text" id="cms-about-title-hi" />
+                </div>
+                <div class="form-field form-field--full">
+                  <label for="cms-about-lead-en">About Description (EN)</label>
+                  <textarea id="cms-about-lead-en" rows="2"></textarea>
+                </div>
+                <div class="form-field form-field--full">
+                  <label for="cms-about-lead-hi">About Description (हिंदी)</label>
+                  <textarea id="cms-about-lead-hi" rows="2"></textarea>
+                </div>
+                <div class="form-field">
+                  <label for="cms-footer-tag-en">Footer Tagline (EN)</label>
+                  <textarea id="cms-footer-tag-en" rows="2"></textarea>
+                </div>
+                <div class="form-field">
+                  <label for="cms-footer-tag-hi">Footer Tagline (हिंदी)</label>
+                  <textarea id="cms-footer-tag-hi" rows="2"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <span class="form-error" id="err-site-editor"></span>
+            <button type="submit" class="btn btn--primary" style="width:100%;" id="site-save-btn">
+              Save All Website Changes
+            </button>
+
+            <div class="booking-success" id="site-save-success" role="status" aria-live="polite">
+              <strong id="site-save-success-title"></strong>
+              <p id="site-save-success-desc" style="margin:4px 0 12px;font-size:0.9rem;"></p>
+              <a href="index.html" class="btn btn--dark btn--sm" id="site-save-view-link">Open Live Website →</a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 3: Bookings & Ratings Dashboard
+           =================================================================== -->
+      <section class="admin-panel" id="panel-crm">
+        <div class="crm-split">
+          <div class="admin-card">
+            <h2 style="font-family:var(--font-display);font-size:1.75rem;" id="crm-visits-title">
+              Customer Site Visit Requests
+            </h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);" id="crm-visits-sub">
+              Tap Call to open the phone dialer immediately.
+            </p>
+            <div class="crm-list" id="crm-visits-list"></div>
+          </div>
+
+          <div class="admin-card">
+            <h2 style="font-family:var(--font-display);font-size:1.75rem;" id="crm-ratings-title">
+              Visitor Ratings &amp; Reviews
+            </h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);" id="crm-ratings-sub">
+              Live ratings submitted on your website.
+            </p>
+            <div class="crm-list" id="crm-ratings-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 4: Cloud Setup (Supabase)
+           =================================================================== -->
+      <section class="admin-panel" id="panel-cloud">
+        <div class="admin-card">
+          <h2 style="font-family:var(--font-display);font-size:1.9rem;margin-bottom:6px;" id="cloud-title">
+            Connect Supabase for Multi-Device Live Sync
+          </h2>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:20px;" id="cloud-sub">
+            Once connected, any flat or photo you upload from your phone automatically appears on every visitor's screen worldwide.
+          </p>
+
+          <form id="cloud-config-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="cloud-url" id="cloud-url-lbl">Supabase Project URL</label>
+                <input type="url" id="cloud-url" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+              </div>
+              <div class="form-field">
+                <label for="cloud-anon" id="cloud-anon-lbl">Supabase Anon Public Key</label>
+                <input type="text" id="cloud-anon" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." />
+              </div>
+              <div class="form-field form-field--full" style="display:flex;gap:12px;flex-wrap:wrap;flex-direction:row;">
+                <button type="submit" class="btn btn--primary" id="cloud-save-btn">Save &amp; Connect Cloud</button>
+                <button type="button" class="btn btn--outline-dark" id="cloud-clear-btn">Use Local Sync Only</button>
+                <button type="button" class="btn btn--outline-dark" id="cloud-restore-btn">Reconnect Built-In Cloud</button>
+                <button type="button" class="btn btn--dark" id="export-data-btn">Download Backup JSON</button>
+              </div>
+            </div>
+            <div class="booking-success" id="cloud-save-msg" role="status">
+              <strong id="cloud-save-msg-text"></strong>
+            </div>
+          </form>
+
+          <div style="margin-top:26px;border-top:1px solid var(--border-light);padding-top:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <strong id="sql-guide-title">One-Time Setup SQL (supabase/schema.sql)</strong>
+              <button type="button" class="btn btn--outline-dark btn--sm" id="copy-sql-btn">Copy SQL Instructions</button>
+            </div>
+            <div class="sql-preview" id="sql-preview-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Bottom Navigation Bar (App-style Thumb Navigation on Phones) -->
+      <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile Admin Navigation">
+        <button type="button" class="mobile-nav-btn is-active" data-tab="upload" id="m-tab-upload">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span id="m-lbl-upload">+ Flat</span>
+        </button>
+        <button type="button" class="mobile-nav-btn" data-tab="manage" id="m-tab-manage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8" fill="none"/><rect x="3" y="13" width="18" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+          <span id="m-lbl-manage">Flats</span>
+          <span class="mobile-nav-badge" id="m-count-manage">0</span>
+        </button>
+        <button type="button" class="mobile-nav-btn" data-tab="site" id="m-tab-site">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.12 2.12 0 0 0-3-3L5 17v3z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>
+          <span id="m-lbl-site">Website</span>
+        </button>
+        <button type="button" class="mobile-nav-btn" data-tab="crm" id="m-tab-crm">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+          <span id="m-lbl-crm">CRM</span>
+          <span class="mobile-nav-badge" id="m-count-crm">0</span>
+        </button>
+        <button type="button" class="mobile-nav-btn" data-tab="cloud" id="m-tab-cloud">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>
+          <span id="m-lbl-cloud">Cloud</span>
+        </button>
+      </nav>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

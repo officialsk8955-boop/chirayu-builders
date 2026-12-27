@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Chirayu Builders &amp; Developers (CBD) — Vaastu-aligned luxury residential apartments and bespoke courtyard villas engineered for generations." />
+  <meta name="keywords" content="Chirayu Builders and Developers, चिरायु बिल्डर्स एंड डेवलपर्स, CBD Real Estate, Luxury Flats, Courtyard Villas, RERA Registered Homes" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Chirayu Builders &amp; Developers | Timeless Residential Spaces" />
+  <meta property="og:description" content="Vaastu-aligned residential apartments and gated courtyard villas by Chirayu Builders &amp; Developers (CBD)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/hero-tower.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/cbd-logo.svg" />
+  <title>Chirayu Builders &amp; Developers | Timeless Residential Spaces</title>
+
+  <!-- Structured Data (SEO: RealEstateAgent + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "RealEstateAgent",
+        "name": "Chirayu Builders & Developers",
+        "alternateName": ["CBD", "चिरायु बिल्डर्स एंड डेवलपर्स", "Chirayu Buildings & Developers"],
+        "description": "Vaastu-aligned luxury residential apartments and bespoke courtyard villas engineered for generations.",
+        "email": "concierge@chirayubuilders.in",
+        "telephone": "+91-6377764829",
+        "foundingDate": "2012",
+        "image": "assets/images/hero-tower.jpg",
+        "logo": "assets/images/cbd-logo.svg"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are Chirayu Builders & Developers projects RERA registered and bank-approved?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every residential development follows 100% RERA compliance with clear marketable land titles and pre-approved home loan tie-ups across SBI, HDFC, ICICI Bank, and Axis Bank."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I visit the actual site and sample flat before booking?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can schedule a guided tour Tuesday through Sunday (10:00 AM to 7:00 PM) with complete carpet-area floor plans provided on site."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are your apartments and villas Vaastu-compliant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, our master plans prioritize east and north-facing entrances, well-proportioned kitchen zones, and abundant cross-ventilation in line with classical Vaastu principles."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts: Architectural Serif + Clean Sans + Devanagari Pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       Header & Navigation
+       ===================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="Chirayu Builders and Developers Home">
+        <img src="assets/images/cbd-logo.svg" class="brand-svg" alt="CBD — Chirayu Builders &amp; Developers Logo" width="48" height="48" />
+        <div class="brand-text">
+          <span class="brand-name" data-i18n="brandName">CHIRAYU BUILDERS</span>
+          <span class="brand-sub" data-i18n="brandSub">&amp; Developers</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Residences</a></li>
+          <li><a href="#about" class="nav-link" data-i18n="nav.about">Legacy</a></li>
+          <li><a href="#lifestyle" class="nav-link" data-i18n="nav.lifestyle">Clubhouse</a></li>
+          <li><a href="#calculator" class="nav-link" data-i18n="nav.emi">EMI Planner</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn is-active" data-lang-switch="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-switch="hi" aria-pressed="false">हिंदी</button>
+        </div>
+        <a href="#contact" class="btn btn--primary btn--sm header-cta" data-i18n="nav.bookVisit">Book Site Visit</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="#projects" data-i18n="nav.projects">Residences</a>
+    <a href="#about" data-i18n="nav.about">Legacy</a>
+    <a href="#lifestyle" data-i18n="nav.lifestyle">Clubhouse</a>
+    <a href="#calculator" data-i18n="nav.emi">EMI Planner</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+    <a href="#contact" class="btn btn--primary" data-i18n="nav.bookVisit" style="margin-top:8px;">Book Site Visit</a>
+  </nav>
+
+  <main id="top">
+    <!-- ===================================================================
+         Hero Section
+         =================================================================== -->
+    <section class="hero">
+      <div class="hero-media">
+        <img id="hero-showcase-img" src="assets/images/hero-tower.jpg" alt="Chirayu Residences Twilight Architecture" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge" data-i18n="hero.badge">Residential Apartments &amp; Bespoke Villas • Est. 2012</div>
+        <h1 class="hero-title">
+          <span data-i18n="hero.titleStart">Spaces Crafted for</span>
+          <span class="gold-accent" data-i18n="hero.titleAccent">Generations</span>
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          At Chirayu Builders &amp; Developers, we design Vaastu-aligned residences and gated courtyard villas engineered with enduring materials, generous natural light, and timeless architectural poise.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#projects" class="btn btn--primary" data-i18n="hero.ctaPrimary">Explore Residences</a>
+          <a href="#contact" class="btn btn--outline-light" data-i18n="hero.ctaSecondary">Schedule Private Tour</a>
+          <a href="#rate-us" class="hero-rating-chip" id="hero-rating-chip">
+            <span class="chip-stars" aria-hidden="true">★</span>
+            <span id="hero-rating-score">4.7 / 5</span>
+            <span class="chip-divider">•</span>
+            <span data-i18n="ratings.heroChipCta">Rate Experience</span>
+          </a>
+        </div>
+
+        <div class="hero-social-bar" id="hero-social-bar" aria-label="Instagram, YouTube and Website Links"></div>
+
+        <div class="hero-metrics" id="hero-metrics"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Flagship Residential Projects
+         =================================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow" data-i18n="projects.eyebrow">Signature Portfolio</div>
+            <h2 class="section-title" data-i18n="projects.title">Flagship Residential Developments</h2>
+            <p class="section-lead" data-i18n="projects.lead">
+              Thoughtfully planned residences blending low-density open greens, modern structural engineering, and curated community living.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-controls">
+          <div class="filter-bar" id="status-filters"></div>
+          <div class="filter-bar" id="type-filters"></div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         About Philosophy & Engineering Trust
+         =================================================================== -->
+    <section class="section section--sand" id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="about-image-frame">
+            <img id="about-showcase-img" src="assets/images/interior-living.jpg" alt="Chirayu Luxury Residence Interior" />
+          </div>
+          <div class="about-floating-card">
+            <div class="floating-card-num" data-i18n="about.floatingNum">98.4%</div>
+            <p class="floating-card-text" data-i18n="about.floatingText">
+              On-time possession track record across our delivered residential enclaves.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <div class="eyebrow" data-i18n="about.eyebrow">The Chirayu Philosophy</div>
+          <h2 class="section-title" data-i18n="about.title">“Chirayu” Means Built to Endure for Generations</h2>
+          <p class="section-lead" data-i18n="about.lead">
+            Beyond architectural aesthetics, every Chirayu address is anchored in precision Mivan construction, double-checked legal clarity, and lasting neighborhood value.
+          </p>
+
+          <div class="pillars-grid" id="pillars-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Lifestyle & Clubhouse Showcase
+         =================================================================== -->
+    <section class="section section--dark" id="lifestyle">
+      <div class="container lifestyle-grid">
+        <div>
+          <div class="eyebrow eyebrow--light" data-i18n="lifestyle.eyebrow">Curated Living</div>
+          <h2 class="section-title" data-i18n="lifestyle.title">A Private Resort Within Your Gates</h2>
+          <p class="section-lead section-lead--light" data-i18n="lifestyle.lead">
+            Every development includes a dedicated residents-only clubhouse designed for wellness, quiet work, and multi-generational family gatherings.
+          </p>
+          <div class="amenity-list" id="amenity-list"></div>
+        </div>
+
+        <div class="lifestyle-media">
+          <img id="club-showcase-img" src="assets/images/amenities-club.jpg" alt="Chirayu Private Clubhouse and Infinity Pool" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Interactive EMI & Home Loan Planner
+         =================================================================== -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow" data-i18n="emi.eyebrow">Financial Clarity</div>
+            <h2 class="section-title" data-i18n="emi.title">Home Loan &amp; Monthly EMI Planner</h2>
+            <p class="section-lead" data-i18n="emi.lead">
+              Estimate your monthly installment instantly. All Chirayu developments are pre-approved by leading nationalized and private banks.
+            </p>
+          </div>
+        </div>
+
+        <div class="emi-wrapper">
+          <div>
+            <div class="slider-group">
+              <div class="slider-header">
+                <label class="slider-label" for="emi-price" data-i18n="emi.labels.propertyPrice">Indicative Property Value</label>
+                <span class="slider-value-box" id="emi-price-display">₹1.45 Cr</span>
+              </div>
+              <input type="range" id="emi-price" min="5000000" max="60000000" step="500000" value="14500000" />
+              <div class="range-bounds"><span data-i18n="emi.labels.minPrice">₹50 L</span><span data-i18n="emi.labels.maxPrice">₹6 Cr</span></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <label class="slider-label" for="emi-down" data-i18n="emi.labels.downPayment">Down Payment</label>
+                <span class="slider-value-box" id="emi-down-display">20% (₹29.00 Lakhs)</span>
+              </div>
+              <input type="range" id="emi-down" min="10" max="50" step="5" value="20" />
+              <div class="range-bounds"><span>10%</span><span>50%</span></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <label class="slider-label" for="emi-rate" data-i18n="emi.labels.interestRate">Interest Rate (p.a.)</label>
+                <span class="slider-value-box" id="emi-rate-display">8.55%</span>
+              </div>
+              <input type="range" id="emi-rate" min="7.5" max="11.5" step="0.05" value="8.55" />
+              <div class="range-bounds"><span>7.5%</span><span>11.5%</span></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <label class="slider-label" for="emi-tenure" data-i18n="emi.labels.tenure">Loan Tenure</label>
+                <span class="slider-value-box" id="emi-tenure-display">20 Years</span>
+              </div>
+              <input type="range" id="emi-tenure" min="5" max="30" step="1" value="20" />
+              <div class="range-bounds"><span data-i18n="emi.labels.minTenure">5 Yrs</span><span data-i18n="emi.labels.maxTenure">30 Yrs</span></div>
+            </div>
+          </div>
+
+          <div class="emi-summary-card">
+            <div class="emi-donut-wrap">
+              <svg viewBox="0 0 170 170" width="170" height="170" aria-hidden="true">
+                <circle cx="85" cy="85" r="68" fill="none" stroke="#353942" stroke-width="14" />
+                <circle
+                  id="emi-principal-ring"
+                  cx="85"
+                  cy="85"
+                  r="68"
+                  fill="none"
+                  stroke="#D6B87A"
+                  stroke-width="14"
+                  stroke-linecap="round"
+                  transform="rotate(-90 85 85)"
+                />
+              </svg>
+              <div class="emi-donut-center">
+                <span class="emi-monthly-label" data-i18n="emi.labels.monthlyEmi">Estimated Monthly EMI</span>
+                <span class="emi-monthly-amount" id="emi-monthly-val">₹1,01,039</span>
+              </div>
+            </div>
+
+            <div class="emi-breakdown">
+              <div class="emi-row">
+                <span class="emi-row-key"><span class="dot dot--principal"></span><span data-i18n="emi.labels.loanAmount">Principal Loan Amount</span></span>
+                <span class="emi-row-val" id="emi-principal-val">₹1.16 Cr</span>
+              </div>
+              <div class="emi-row">
+                <span class="emi-row-key"><span class="dot dot--interest"></span><span data-i18n="emi.labels.totalInterest">Total Interest Payable</span></span>
+                <span class="emi-row-val" id="emi-interest-val">₹1.26 Cr</span>
+              </div>
+              <div class="emi-row" style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;">
+                <span class="emi-row-key" data-i18n="emi.labels.totalPayable">Total Payment</span>
+                <span class="emi-row-val" style="color:var(--gold-400);" id="emi-total-val">₹2.42 Cr</span>
+              </div>
+            </div>
+
+            <a href="#contact" class="btn btn--primary" style="width:100%;" data-i18n="emi.labels.applyCta">Request Bank Loan Assistance</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Testimonials & FAQs
+         =================================================================== -->
+    <section class="section section--sand" id="testimonials">
+      <div class="container">
+        <div class="eyebrow" data-i18n="testimonials.eyebrow">Homeowner Voices</div>
+        <h2 class="section-title" data-i18n="testimonials.title">Trusted by Families Who Call Chirayu Home</h2>
+        <p class="section-lead" data-i18n="testimonials.lead">
+          Transparent paperwork, refined construction finish, and responsive post-handover care define our relationship with residents.
+        </p>
+
+        <!-- Interactive Rating Summary & Visitor Review Box -->
+        <div class="rating-dashboard" id="rate-us">
+          <div class="rating-summary-card">
+            <div class="rating-score-top">
+              <div class="rating-big-num" id="rating-avg-num">4.7</div>
+              <div>
+                <div class="rating-stars-row" id="rating-avg-stars" aria-hidden="true">★★★★★</div>
+                <div class="rating-count-text" id="rating-total-text">3 Verified &amp; Visitor Ratings</div>
+              </div>
+            </div>
+            <div class="rating-bars" id="rating-bars"></div>
+            <p class="rating-local-note" data-i18n="ratings.localNote"></p>
+          </div>
+
+          <div class="rating-form-card">
+            <h3 class="rating-form-title" data-i18n="ratings.formTitle">Rate Your Experience</h3>
+            <p class="rating-form-sub" data-i18n="ratings.formSub">Explored our floor plans or visited a site? Share your rating.</p>
+
+            <form id="rating-form" novalidate>
+              <div class="star-picker-wrap">
+                <span class="star-picker-label" data-i18n="ratings.starLabel">Your Rating *</span>
+                <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Star Rating">
+                  <button type="button" class="star-btn" data-rate-star="1" aria-label="1 star">★</button>
+                  <button type="button" class="star-btn" data-rate-star="2" aria-label="2 stars">★</button>
+                  <button type="button" class="star-btn" data-rate-star="3" aria-label="3 stars">★</button>
+                  <button type="button" class="star-btn" data-rate-star="4" aria-label="4 stars">★</button>
+                  <button type="button" class="star-btn" data-rate-star="5" aria-label="5 stars">★</button>
+                  <span class="star-picker-text" id="star-picker-text">Select stars</span>
+                </div>
+                <span class="form-error" id="err-rating-stars"></span>
+              </div>
+
+              <div class="form-grid" style="margin-top:14px;">
+                <div class="form-field">
+                  <label for="rating-name" data-i18n="ratings.nameLabel">Your Name *</label>
+                  <input type="text" id="rating-name" data-i18n-placeholder="ratings.namePh" placeholder="e.g. Amit Verma" />
+                  <span class="form-error" id="err-rating-name"></span>
+                </div>
+                <div class="form-field">
+                  <label for="rating-topic" data-i18n="ratings.topicLabel">What did you explore?</label>
+                  <select id="rating-topic"></select>
+                </div>
+                <div class="form-field form-field--full">
+                  <label for="rating-comment" data-i18n="ratings.commentLabel">Your Feedback</label>
+                  <textarea id="rating-comment" rows="2" data-i18n-placeholder="ratings.commentPh" placeholder="Share what you liked about the layouts, specs, or service..."></textarea>
+                </div>
+                <div class="form-field form-field--full">
+                  <button type="submit" class="btn btn--primary" style="width:100%;" data-i18n="ratings.submitBtn">Submit Rating</button>
+                </div>
+              </div>
+
+              <div class="booking-success" id="rating-success" role="status" aria-live="polite">
+                <strong id="rating-success-text"></strong>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="testimonials-grid" id="testimonials-grid"></div>
+
+        <div style="margin-top:76px;">
+          <div class="eyebrow" data-i18n="faq.eyebrow">Buyer Guidance</div>
+          <h2 class="section-title" data-i18n="faq.title">Frequently Asked Questions</h2>
+          <p class="section-lead" data-i18n="faq.lead">Clear answers on RERA compliance, home loan approvals, site visits, and payment schedules.</p>
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Contact & Site Visit Booking
+         =================================================================== -->
+    <section class="section section--dark" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info-card">
+          <div class="eyebrow eyebrow--light" data-i18n="contact.eyebrow">Private Consultation</div>
+          <h2 class="section-title" data-i18n="contact.title">Schedule a Guided Site &amp; Sample Flat Tour</h2>
+          <p class="section-lead section-lead--light" data-i18n="contact.lead">
+            Speak directly with our residential advisory team—no aggressive brokers, just clear floor plans, price sheets, and site walkthroughs.
+          </p>
+
+          <h3 style="margin-top:28px;font-size:1rem;color:var(--gold-300);letter-spacing:0.06em;text-transform:uppercase;" data-i18n="contact.officeHeading">
+            Corporate Experience Centre
+          </h3>
+          <div class="info-list" id="contact-info-list"></div>
+          <div class="customizable-note" data-i18n="contact.sampleNote"></div>
+        </div>
+
+        <div class="booking-form-card">
+          <h3 style="font-family:var(--font-display);font-size:2rem;line-height:1.15;margin-bottom:6px;" data-i18n="contact.formTitle">
+            Book Your Private Visit
+          </h3>
+          <p style="font-size:0.92rem;color:var(--text-muted);" data-i18n="contact.formSubtitle">
+            Receive an instant visit reference ID along with brochure &amp; floor plan access.
+          </p>
+
+          <form id="site-visit-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="visit-name" data-i18n="contact.fields.name">Full Name *</label>
+                <input type="text" id="visit-name" required data-i18n-placeholder="contact.fields.namePh" placeholder="e.g. Rajesh Sharma" />
+                <span class="form-error" id="err-name"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="visit-phone" data-i18n="contact.fields.phone">Mobile Number (10 digits) *</label>
+                <input type="tel" id="visit-phone" required maxlength="14" data-i18n-placeholder="contact.fields.phonePh" placeholder="98XXXXXXXX" />
+                <span class="form-error" id="err-phone"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="visit-email" data-i18n="contact.fields.email">Email Address</label>
+                <input type="email" id="visit-email" data-i18n-placeholder="contact.fields.emailPh" placeholder="name@example.com" />
+                <span class="form-error" id="err-email"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="visit-date" data-i18n="contact.fields.date">Preferred Visit Date</label>
+                <input type="date" id="visit-date" />
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="visit-project" data-i18n="contact.fields.project">Preferred Project</label>
+                <select id="visit-project"></select>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="visit-message" data-i18n="contact.fields.message">Configuration / Requirement Notes</label>
+                <textarea id="visit-message" rows="3" data-i18n-placeholder="contact.fields.messagePh" placeholder="Looking for a 3 BHK east-facing residence..."></textarea>
+              </div>
+
+              <div class="form-field form-field--full">
+                <button type="submit" class="btn btn--primary" style="width:100%;" data-i18n="contact.fields.submit">
+                  Confirm Site Visit Request
+                </button>
+              </div>
+            </div>
+
+            <div class="booking-success" id="booking-success" role="status" aria-live="polite">
+              <strong id="booking-success-title"></strong>
+              <p id="booking-success-body" style="margin-top:4px;font-size:0.9rem;"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Footer
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#top" class="brand-lockup" style="margin-bottom:14px;">
+            <img src="assets/images/cbd-logo.svg" class="brand-svg brand-svg--footer" alt="CBD — Chirayu Builders &amp; Developers Logo" width="56" height="56" />
+            <div class="brand-text">
+              <span class="brand-name" data-i18n="brandName">CHIRAYU BUILDERS</span>
+              <span class="brand-sub" data-i18n="brandSub">Real Estate &amp; Residences</span>
+            </div>
+          </a>
+          <p style="font-size:0.9rem;max-width:380px;" data-i18n="footer.tagline">
+            Building enduring residential landmarks defined by structural honesty, natural harmony, and refined community living.
+          </p>
+          <div class="footer-social-bar" id="footer-social-bar"></div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="footer.quickLinksTitle">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#projects" data-i18n="nav.projects">Residences</a></li>
+            <li><a href="#about" data-i18n="nav.about">Legacy</a></li>
+            <li><a href="#lifestyle" data-i18n="nav.lifestyle">Clubhouse</a></li>
+            <li><a href="#calculator" data-i18n="nav.emi">EMI Planner</a></li>
+            <li><a href="#rate-us" data-i18n="ratings.footerLink">Rate Website</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+            <li><a href="admin.html" data-i18n="nav.adminApp">Admin Upload App</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="footer.projectsTitle">Developments</h4>
+          <ul class="footer-links" id="footer-projects-list"></ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.disclaimer">
+          © 2026 Chirayu Builders &amp; Developers. Architectural renders, area measurements, and indicative pricing are illustrative sample representations for website demonstration.
+        </p>
+        <div class="lang-toggle" role="group" aria-label="Footer Language Switcher">
+          <button type="button" class="lang-btn is-active" data-lang-switch="en">EN</button>
+          <button type="button" class="lang-btn" data-lang-switch="hi">हिंदी</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       Project Floor Plan & Specifications Modal
+       =================================================================== -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Project Floor Plans and Specifications">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       Social & Website Links Editor Modal
+       =================================================================== -->
+  <div class="modal-backdrop" id="social-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Manage Instagram, YouTube and Website Links">
+    <div class="modal-dialog" style="max-width:540px;">
+      <button type="button" class="modal-close" id="social-modal-close" aria-label="Close links modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div class="modal-body">
+        <h2 style="font-family:var(--font-display);font-size:1.9rem;line-height:1.15;margin-bottom:6px;" data-i18n="social.modalTitle">
+          Add Instagram, YouTube &amp; Website Links
+        </h2>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:18px;" data-i18n="social.modalSub">
+          Enter your profile handles or URLs below. Once saved, clicking any icon opens it directly.
+        </p>
+
+        <form id="social-links-form" novalidate>
+          <div class="form-grid" style="grid-template-columns:1fr;">
+            <div class="form-field">
+              <label for="social-input-instagram" data-i18n="social.instaLabel">Instagram URL / @Handle</label>
+              <input type="text" id="social-input-instagram" data-i18n-placeholder="social.instaPh" placeholder="https://instagram.com/yourhandle or @chirayubuilders" />
+            </div>
+            <div class="form-field">
+              <label for="social-input-youtube" data-i18n="social.ytLabel">YouTube URL / @Channel</label>
+              <input type="text" id="social-input-youtube" data-i18n-placeholder="social.ytPh" placeholder="https://youtube.com/@yourchannel or @chirayubuilders" />
+            </div>
+            <div class="form-field">
+              <label for="social-input-website" data-i18n="social.webLabel">Official Website URL</label>
+              <input type="text" id="social-input-website" data-i18n-placeholder="social.webPh" placeholder="https://chirayubuilders.in" />
+            </div>
+            <div class="form-field">
+              <label for="social-input-phone" data-i18n="social.phoneLabel">Direct Call Number (10 digits)</label>
+              <input type="tel" id="social-input-phone" maxlength="14" data-i18n-placeholder="social.phonePh" placeholder="6377764829" />
+            </div>
+            <span class="form-error" id="err-social-url"></span>
+            <button type="submit" class="btn btn--primary" style="width:100%;" data-i18n="social.saveBtn">Save Links</button>
+          </div>
+
+          <div class="booking-success" id="social-save-success" role="status" aria-live="polite">
+            <strong id="social-save-text"></strong>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

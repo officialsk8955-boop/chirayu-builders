@@ -1,0 +1,17 @@
+{
+  "name": "Chirayu Admin • CBD Property Manager",
+  "short_name": "CBD Admin",
+  "description": "Upload 2 & 3 BHK flats, photos, prices, and manage site visit bookings & ratings for Chirayu Builders & Developers.",
+  "start_url": "./admin.html",
+  "display": "standalone",
+  "background_color": "#111214",
+  "theme_color": "#111214",
+  "icons": [
+    {
+      "src": "assets/images/cbd-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
