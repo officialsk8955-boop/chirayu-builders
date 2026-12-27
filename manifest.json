@@ -8,10 +8,16 @@
   "theme_color": "#111214",
   "icons": [
     {
+      "src": "assets/images/cbd-logo.png",
+      "sizes": "960x960",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
       "src": "assets/images/cbd-logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
