@@ -17,7 +17,7 @@ window.CHIRAYU_DATA = {
   },
   translations: {
     en: {
-      pageTitle: 'Chirayu Builders & Developers | 2 & 3 BHK Flats & Villas in Jhotwara, Jaipur',
+      pageTitle: 'Chirayu Builders & Developers (CBD) | Jhotwara, Jaipur Flats & Villas',
       brandName: 'CHIRAYU BUILDERS',
       brandSub: '& Developers',
       nav: {
@@ -284,7 +284,7 @@ window.CHIRAYU_DATA = {
     },
 
     hi: {
-      pageTitle: 'चिरायु बिल्डर्स एंड डेवलपर्स | झोटवाड़ा, जयपुर में लग्ज़री फ्लैट्स व विला',
+      pageTitle: 'चिरायु बिल्डर्स एंड डेवलपर्स (CBD) | झोटवाड़ा, जयपुर फ्लैट्स व विला',
       brandName: 'चिरायु बिल्डर्स',
       brandSub: 'एंड डेवलपर्स',
       nav: {
